@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Школьный сайт</title>
+
+  <!-- Иконки FontAwesome -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+  <style>
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      background: linear-gradient(to right, #dbeafe, #f0f9ff);
+      color: #333;
+    }
+
+    header {
+      background: #2563eb;
+      color: white;
+      padding: 20px;
+      text-align: center;
+    }
+
+    header h1 {
+      margin: 0;
+      font-size: 32px;
+    }
+
+    .lang-btn {
+      margin-top: 15px;
+      padding: 10px 20px;
+      border: none;
+      background: white;
+      color: #2563eb;
+      font-weight: bold;
+      border-radius: 10px;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+
+    .lang-btn:hover {
+      background: #dbeafe;
+    }
+
+    .container {
+      padding: 40px;
+      text-align: center;
+    }
+
+    .icons {
+      display: flex;
+      justify-content: center;
+      gap: 30px;
+      margin-top: 30px;
+      flex-wrap: wrap;
+    }
+
+    .icon-box {
+      background: white;
+      padding: 25px;
+      width: 280px;
+      border-radius: 15px;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+      transition: 0.3s;
+      cursor: pointer;
+    }
+
+    .icon-box:hover {
+      transform: scale(1.05);
+    }
+
+    .icon-box i {
+      font-size: 45px;
+      color: #2563eb;
+    }
+
+    .icon-box p {
+      margin-top: 15px;
+      font-weight: bold;
+      font-size: 18px;
+    }
+
+    /* Окно информации */
+    #infoBox {
+      margin-top: 40px;
+      background: white;
+      padding: 25px;
+      border-radius: 15px;
+      box-shadow: 0 4px 15px rgba(0,0,0,0.15);
+      display: none;
+      text-align: left;
+      max-width: 900px;
+      margin-left: auto;
+      margin-right: auto;
+      line-height: 1.6;
+    }
+
+    footer {
+      background: #1e3a8a;
+      color: white;
+      text-align: center;
+      padding: 15px;
+      margin-top: 50px;
+    }
+
+    a {
+      color: #2563eb;
+      font-weight: bold;
+      text-decoration: none;
+    }
+
+    a:hover {
+      text-decoration: underline;
+    }
+  </style>
+</head>
+
+<body>
+
+<header>
+  <h1 id="title">Добро пожаловать в школьный сайт 📚</h1>
+  <p id="subtitle">Учёба — это путь к успеху!</p>
+
+  <button class="lang-btn" onclick="changeLanguage()">
+    Русский ⇄ Қазақша
+  </button>
+</header>
+
+<div class="container">
+  <h2 id="sectionTitle">Школьные разделы</h2>
+  <p id="sectionText">
+    Нажмите на иконку, чтобы увидеть подробную информацию.
+  </p>
+
+  <div class="icons">
+
+    <!-- Школа -->
+    <div class="icon-box" onclick="showSchoolInfo()">
+      <i class="fas fa-school"></i>
+      <p id="schoolInfo">Школа №9 IT лицей</p>
+    </div>
+
+    <!-- География -->
+    <div class="icon-box" onclick="showGeoInfo()">
+      <i class="fas fa-globe"></i>
+      <p id="geoText">География</p>
+    </div>
+
+  </div>
+
+  <!-- Блок информации -->
+  <div id="infoBox"></div>
+</div>
+
+<footer>
+  <p id="footerText">© 2026 Школьный сайт | Сделано с ❤️</p>
+</footer>
+
+<script>
+  let isRussian = true;
+
+  const schoolBioKZ = `
+  <h2>Өмірбек Жолдасбековтың өмірбаяны</h2>
+  <p>
+  Өмірбек Жолдасбеков — қазақ халқының көрнекті ғалымы, мемлекет және қоғам қайраткері,
+  техника ғылымдарының докторы, профессор.
+  </p>
+  <p>
+  Өмірбек Жолдасбеков 1931 жылы 21 сәуірде Оңтүстік Қазақстан облысы,
+  Түркістан өңірінде дүниеге келген.
+  </p>
+  <p>
+  Ол ұзақ жылдар бойы ғылым мен білім саласында қызмет етіп,
+  көптеген шәкірт тәрбиеледі.
+  </p>
+  <p><b>Оның басты жетістіктері:</b></p>
+  <ul>
+    <li>Техника ғылымдарының докторы, профессор.</li>
+    <li>Механика және машина жасау салаларында зерттеулер жүргізді.</li>
+    <li>Көптеген жас ғалымдарды тәрбиеледі.</li>
+    <li>Қазақстан ғылымының дамуына зор үлес қосты.</li>
+  </ul>
+  <p>
+  Оның ғылыми еңбектері бүгінгі күні де қазақ ғылымына үлгі болып табылады.
+  </p>
+  `;
+
+  const schoolBioRU = `
+  <h2>Биография Өмирбека Жолдасбекова</h2>
+  <p>
+  Өмирбек Жолдасбеков — выдающийся казахский ученый, государственный и общественный деятель,
+  доктор технических наук, профессор.
+  </p>
+  <p>
+  Родился 21 апреля 1931 года в Туркестанском регионе Южно-Казахстанской области.
+  </p>
+  <p>
+  После окончания школы получил высшее образование и внес огромный вклад в развитие инженерных наук Казахстана.
+  </p>
+  <p>
+  Он долгие годы работал в сфере науки и образования, подготовил множество учеников.
+  Его исследования в области механики и машиностроения широко известны.
+  </p>
+  <p><b>Главные достижения:</b></p>
+  <ul>
+    <li>Доктор технических наук, профессор.</li>
+    <li>Провел исследования в области механики и машиностроения.</li>
+    <li>Работал преподавателем и воспитал молодых ученых.</li>
+    <li>Получил государственные награды за заслуги перед страной.</li>
+  </ul>
+  <p>
+  Его труды и достижения остаются примером для современной науки Казахстана.
+  </p>
+  `;
+
+  function showSchoolInfo() {
+    document.getElementById("infoBox").style.display = "block";
+    document.getElementById("infoBox").innerHTML =
+      isRussian ? schoolBioRU : schoolBioKZ;
+  }
+
+  function showGeoInfo() {
+    document.getElementById("infoBox").style.display = "block";
+    document.getElementById("infoBox").innerHTML = `
+      <h2>ІТ Лицей №9</h2>
+      <p><b>Адрес:</b> Улица Казыбек Би, 40, 160011, Шымкент, Аль-Фарабийский район</p>
+      <p>
+        <b>Ссылка на 2GIS:</b>
+        <a href="https://2gis.kz/shymkent/geo/70000001025791502/69.605930,42.321470"
+           target="_blank">
+           Открыть на карте
+        </a>
+      </p>
+    `;
+  }
+
+  function changeLanguage() {
+    if (isRussian) {
+      document.getElementById("title").innerText = "Мектеп сайтына қош келдіңіз 📚";
+      document.getElementById("subtitle").innerText = "Оқу — табысқа жетудің жолы!";
+      document.getElementById("sectionTitle").innerText = "Мектеп бөлімдері";
+      document.getElementById("sectionText").innerText = "Иконканы басыңыз, ақпарат шығады.";
+      document.getElementById("schoolInfo").innerText = "№9 IT лицей мектебі";
+      document.getElementById("geoText").innerText = "География";
+      document.getElementById("footerText").innerText = "© 2026 Мектеп сайты | ❤️ жасалған";
+      isRussian = false;
+    } else {
+      document.getElementById("title").innerText = "Добро пожаловать в школьный сайт 📚";
+      document.getElementById("subtitle").innerText = "Учёба — это путь к успеху!";
+      document.getElementById("sectionTitle").innerText = "Школьные разделы";
+      document.getElementById("sectionText").innerText = "Нажмите на иконку, чтобы увидеть подробную информацию.";
+      document.getElementById("schoolInfo").innerText = "Школа №9 IT лицей";
+      document.getElementById("geoText").innerText = "География";
+      document.getElementById("footerText").innerText = "© 2026 Школьный сайт | Сделано с ❤️";
+      isRussian = true;
+    }
+
+    document.getElementById("infoBox").style.display = "none";
+  }
+</script>
+
+</body>
+</html>
